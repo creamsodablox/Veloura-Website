@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coming soon...</title>
+    <style>
+        /* Load Builder Extended SemiBold from local system or .otf file */
+        @font-face {
+            font-family: 'Builder Extended';
+            src: local('Builder Extended SemiBold'),
+                 url('BuilderExtended-SemiBold.otf') format('opentype');
+            font-weight: 600;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        /* Reset all default margins and padding */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        /* Full-screen backdrop image cropped to each device aspect ratio */
+        .backdrop-image {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            height: 100dvh;
+            object-fit: cover;
+            object-position: center;
+            z-index: 0;
+            display: block;
+        }
+
+        /* Full-viewport centered flex container */
+        .content {
+            position: relative;
+            z-index: 1;
+            width: 100vw;
+            height: 100vh;
+            height: 100dvh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 1.5rem;
+        }
+
+        /* Wrapper to layer the duplicate glow directly behind the main text */
+        .text-stack {
+            position: relative;
+            display: inline-block;
+        }
+
+        /* Centered white heading matching exact Photoshop Drop Shadow settings */
+        h1 {
+            position: relative;
+            z-index: 1;
+            color: #ffffff;
+            font-family: 'Builder Extended', system-ui, -apple-system, sans-serif;
+            font-weight: 600;
+            font-size: clamp(2.5rem, 6vw, 5.5rem);
+            letter-spacing: -0.02em;
+            text-shadow: 0px 8px 0px rgba(0, 0, 0, 0.08);
+            user-select: none;
+        }
+
+        /* Duplicate text layer: 8px blur, Linear Dodge (plus-lighter), 50% opacity */
+        .text-glow {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            color: #ffffff;
+            font-family: 'Builder Extended', system-ui, -apple-system, sans-serif;
+            font-weight: 600;
+            font-size: clamp(2.5rem, 6vw, 5.5rem);
+            letter-spacing: -0.02em;
+            text-shadow: none;
+            filter: blur(8px);
+            mix-blend-mode: plus-lighter;
+            opacity: 0.5;
+            pointer-events: none;
+            user-select: none;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Fixed Full-Screen Backdrop Image -->
+    <img
+        class="backdrop-image"
+        src="https://media.discordapp.net/attachments/1578717080180625538/1585959732244647986/thingy.png?ex=6b2f8f99&is=6b2e3e19&hm=e4cf5a20b1ac36aea60868ee3466e9d128af8f928ad66e769f874708b835ca35&format=webp&quality=lossless"
+        alt="Backdrop"
+    >
+
+    <!-- Dead-Center Text Container -->
+    <main class="content">
+        <div class="text-stack">
+            <span class="text-glow" aria-hidden="true">Coming soon...</span>
+            <h1>Coming soon...</h1>
+        </div>
+    </main>
+
+</body>
+</html>
